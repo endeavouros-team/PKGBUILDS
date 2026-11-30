@@ -48,7 +48,10 @@ declare -A BTR_ARR=(
     op_ko_latest          "Nejnovější verze ohlášená na kernel.org"
     op_in_use             " (aktuálně používané)" # keep leading space!
 
-    item_not_available    "Adresa %s je aktuálně nedostupná%s$BTR_exclamation"    # second %s not needed?
+    item_not_available    "%s je aktuálně nedostupný%s$BTR_exclamation"    # second %s not needed?
+
+    msg_detecting_kernel  "==> Info: zjišťují se dostupné balíčky jader."
+    msg_conf_read         "==> Konfigurační soubor %s načten."
 
     t1a_str               "_MULTILINE_t1a"   # don't translate this line!
     t1b_str               "_MULTILINE_t1b"   # don't translate this line!
@@ -87,3 +90,4 @@ _MULTILINE_t1c=(
     "Značka <b>%s</b> znamená: informace není k dispozici.\n\n"
     "Podrobné informace o nastavení viz <tt>%s</tt>.\n"
 )
+
