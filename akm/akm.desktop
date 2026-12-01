@@ -3,6 +3,7 @@ Type=Application
 Encoding=UTF-8
 Name=akm
 Comment=Manages official kernels in EndeavourOS
+Comment[cs]=Spravuje oficiální jádra systému EndeavourOS
 # Comment[fi]=Asentaa/poistaa virallisia linux-ytimiä ja näyttää ytimien tietoja
 Comment[sk]=Spravuje oficiálne jadrá systému EndeavourOS
 Exec=akm
