@@ -1,6 +1,6 @@
 **PKGBUILDS for EndeavourOS** 
 
-![Maintenance](https://img.shields.iomaintenance/yes/2026.svg)
+[![Maintenance](https://img.shields.iomaintenance/yes/2026.svg)
 
 # PKGBUILDS **of interest** to EndeavourOS.
 
