@@ -355,7 +355,7 @@ Main2() {
             none)    ;;
             *)       DIE "--progress-mode: value '$progress_mode' not supported" ;;
         esac
-        rankmirrors_opt+=(--progress-mode "$progress_mode")
+        rankmirrors_opt+=(--progress-mode "$progress_mode" --ignore "$ignorelist")
         {
             # shellcheck disable=SC2016
             ranked_out=$(create-ml-rankmirrors-arch "${rankmirrors_opt[@]}" "$tmplist" | column -t -s'|' | sed 's|/lastupdate|/$repo/os/$arch|')

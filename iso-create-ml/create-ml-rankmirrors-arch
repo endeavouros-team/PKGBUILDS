@@ -208,6 +208,9 @@ while [[ $1 ]]; do
                                 [[ $2 ]] || err "Must specify 'dots', 'mirrors', or 'none'";
                                 PROGRESS_MODE="$2"
                                 shift 2 ;;
+                        ignore)
+                                IGNORELIST="$2"
+                                shift 2 ;;
 			*) err "'$1' is an invalid argument." ;;
 		esac
 	elif [[ ${1:0:1} = - ]]; then
@@ -339,6 +342,11 @@ for line in "${linearray[@]}"; do
 	fi
 done #| column -t -s'|'
 if [[ $PARALLEL ]]; then
-	parallel get_url_time ::: "${servers[@]}" | column -t -s'|' #| sed 's|/lastupdate|/$repo/os/$arch|'
+    if [ "$IGNORELIST" ] ; then
+        for ignoreme in $IGNORELIST ; do
+            readarray -t servers < <(printf "%s\n" "${servers[@]}" | grep -v ".*$ignoreme")
+        done
+    fi
+    parallel get_url_time ::: "${servers[@]}" | column -t -s'|' #| sed 's|/lastupdate|/$repo/os/$arch|'
 fi
 finaloutput
