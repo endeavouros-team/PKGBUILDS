@@ -2,8 +2,8 @@
 # Contributor : Sravan Pannala <sradjoker@endeavouros.com>
 
 pkgname=eos-packagelist
-pkgver=2.3.1
-pkgrel=2
+pkgver=2.3.2
+pkgrel=1
 pkgdesc="An application to gather and optionally install package lists from the EndeavourOS installer"
 arch=('any')
 license=('GPL3')
@@ -13,7 +13,7 @@ source=(
     eos-packagelist
     eos-packagelist.bash-completion
 )
-sha256sums=('0f421de391d125c437ec86af584db60fd1f71a09c8b26506d1b60620ac429270'
+sha256sums=('eedc75ae926a5f27d0e7d4614a9228456d85b508875664669ad282755d8d2a12'
             '097c09ef22e981ec9dc6e1a8b6e5172c2558b0c52fe4dbd9949a55b448f8bdfb')
 
 package() {
