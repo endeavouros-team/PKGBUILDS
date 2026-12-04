@@ -3,7 +3,7 @@
 _pkgname=sway_tools
 
 pkgname=eos-sway-tools
-pkgver=2.5
+pkgver=2.6
 pkgrel=1
 pkgdesc="A collection of simple Bash scripts to enhance Sway without adding unnecessary complexity."
 arch=("any")
@@ -22,7 +22,7 @@ depends=('grim'
          'wl-clipboard'
          'xdg-user-dirs')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/killajoe/${_pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('10f94695e1330e6e52fd724d990acef93aba9e23803c28eebf1eb11d3af72f6b')
+sha256sums=('55d21327e5cf9d22617f8452c8a7f466217e4afd5f5af56ddfe9e201831558de')
 
 package() {
     # Extract directory defaults to reponame-version on GitHub
