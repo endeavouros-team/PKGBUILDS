@@ -3,21 +3,26 @@ Type = Path
 Operation = Install
 Operation = Upgrade
 Target = usr/lib/modules/*/vmlinuz
-Target = usr/lib/dracut/*
-Target = usr/lib/firmware/*
-Target = usr/src/*/dkms.conf
+Target = usr/lib/modules/*/pkgbase
 
 [Trigger]
-Type = Package
+Type = Path
 Operation = Install
 Operation = Upgrade
 Operation = Remove
-Target = amd-ucode
-Target = intel-ucode
-Target = systemd
+Target = usr/lib/dracut/*
+Target = usr/lib/firmware/*
+Target = usr/src/*/dkms.conf
+Target = usr/lib/modules/*/updates/*
+Target = usr/lib/modules/*/extra/*
+Target = usr/lib/modules/*/extramodules/*
+Target = usr/bin/cryptsetup
+Target = usr/bin/lvm
 
 [Action]
 Description = Updating initramfs...
 When = PostTransaction
 Exec = /usr/share/libalpm/scripts/dracut-install
 NeedsTargets
+
+

@@ -2,6 +2,7 @@
 Type = Path
 Operation = Remove
 Target = usr/lib/modules/*/pkgbase
+Target = usr/lib/modules/*/vmlinuz
 
 [Action]
 Description = Removing initramfs...
