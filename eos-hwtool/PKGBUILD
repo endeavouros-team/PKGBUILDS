@@ -1,7 +1,7 @@
 # Maintainer : Evan James <dalto@endeavouros.com>
 
 pkgname=eos-hwtool
-pkgver=1.9
+pkgver=1.10
 pkgrel=1
 pkgdesc="The EndeavourOS hardware management tool is used to manage VM and GPU drivers"
 arch=('any')
@@ -12,7 +12,7 @@ source=(
     eos-hwtool
     eos-hwtool.bash-completion
 )
-sha256sums=('a3af094f47961ae6345559a6823a4d3eb9a48cd8bda85662d19a6c2bf1ca9372'
+sha256sums=('2c88ca30eba4c6f32e6f9bef9090be19329023e43aa7a885f2292f5084ae0be7'
             '9836580e53c9f9d7b5d0560a685e6f4e7a367bbf3d6691b8ae7adb22fb0e3015')
 package() {
 

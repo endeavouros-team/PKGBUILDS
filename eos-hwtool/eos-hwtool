@@ -118,7 +118,7 @@ class ProfileData:
             'packages': {"mesa", "vulkan-nouveau"},
             'packages32': {"lib32-mesa", "lib32-vulkan-nouveau"},
             'services': {},
-            'dracut_config': 'force_drivers+=" nouveau "'},
+            'dracut_config': ''},
         Profile.nvidia_legacy: {
             'packages': {"mesa", "vulkan-nouveau"},
             'packages32': {"lib32-mesa", "lib32-vulkan-nouveau"},
