@@ -200,8 +200,8 @@ Listify() {
 }
 IgnoreMirrors() {
     local item newRankedList count=0 igmir
-    if [ "$ignorelist" ] ; then
-        for item in $ignorelist ; do
+    if [ "${ignorelist[0]}" ] ; then
+        for item in "${ignorelist[@]}" ; do
             newRankedList=$(echo "$ranked_out" | grep -v "^Server = .*$item")
             if [ "$newRankedList" != "$ranked_out" ] ; then
                 case "$progress_mode" in
@@ -230,11 +230,11 @@ Header() {
 }
 
 UserPrefs() {
-    if [ "$prefslist" ] ; then
+    if [ "${prefslist[0]}" ] ; then
         echo -e "####### Mirrors by user preference >>>>"
         local item tmp
         local prefs_found=()
-        for item in $prefslist ; do
+        for item in "${prefslist[@]}" ; do
             if [ "$ranked_out" ] ; then
                 if true ; then
                     readarray -t prefs_found < <(echo "$ranked_out" | grep "^Server = .*$item" | awk '{print $NF}')
@@ -355,7 +355,7 @@ Main2() {
             none)    ;;
             *)       DIE "--progress-mode: value '$progress_mode' not supported" ;;
         esac
-        rankmirrors_opt+=(--progress-mode "$progress_mode" --ignore "$ignorelist")
+        rankmirrors_opt+=(--progress-mode "$progress_mode" --ignore "${ignorelist[*]}")
         {
             # shellcheck disable=SC2016
             ranked_out=$(create-ml-rankmirrors-arch "${rankmirrors_opt[@]}" "$tmplist" | column -t -s'|' | sed 's|/lastupdate|/$repo/os/$arch|')
@@ -522,8 +522,8 @@ Parameters() {
             --dump-options)      DumpOptions; exit 0 ;;
             --dump-ccs)          DumpCCs; exit 0 ;;
             --update-supports)   update_supports=yes ;;
-            --prefs)             prefslist="$2"; shift ;;   # list: mirror regexps, space separated, surround all with single quotes
-            --ignore)            ignorelist="$2"; shift ;;  # -"-
+            --prefs)             prefslist+=($2); shift ;;   # list: mirror regexps, space separated, surround all with single quotes
+            --ignore)            ignorelist+=($2); shift ;;  # -"-
             --issue-test)        issue_test=yes ;;          # for internal testing about potential problems
             --use-saved-cc)      use_saved_cc=yes ;;
             --timeout-mirror)    TIMEOUT_MIRROR="$2"; shift ;;
@@ -657,8 +657,8 @@ Main() {
     local TIMEOUT_REFLECTOR_DOWNLOAD=5                             # --download-timeout in reflector
     # local TIMEOUT_COUNTRY_CODE=5                                   # for fetching the current country code (not used!)
     local CREATE_ML_OPTIONS=()                                     # user can include options into this array in $configfile
-    local prefslist=""
-    local ignorelist=""
+    local prefslist=()
+    local ignorelist=()
 
     # aashellcheck disable=2034
     local issue_test=no

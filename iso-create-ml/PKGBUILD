@@ -1,7 +1,7 @@
 # Maintainer : manuel at endeavouros.com
 
 pkgname=iso-create-ml
-pkgver=26.11.2
+pkgver=26.12
 pkgrel=1
 pkgdesc="Create a mirrorlist for the ISO"
 arch=('any')
@@ -15,7 +15,7 @@ source=(
     create-ml-country-mapping-arch.conf
     create-ml-active-mirrors-arch.conf
 )
-sha256sums=('f1d2d6689b1e1767f5229c6ddad7eae0bd84bbf8e54ad305a27db522d33a5d5e'
+sha256sums=('349cfb7ec08f3a7fbea700c0f656f69dcbf68bcae31fa14ca414aad0035037a2'
             'ee638a19f10ace863443ee09f1aa8d1ea448a3192f52f997203708b6714c8e6d'
             '11cf227de655edb80907aa5bbd9116b2ad0c58bf8a13871c463a148f64b95129'
             'a4b50820f58c4469c8daaad09f8e03a6a5e52cfc9a1516cf889d1ffb25003604'
