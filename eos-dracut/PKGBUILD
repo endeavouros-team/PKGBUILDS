@@ -1,7 +1,7 @@
 # Originally based on the AUR package "dracut-hook" by Leonidas P. <jpegxguy>
 
 pkgname=eos-dracut
-pkgver=1.7
+pkgver=1.8
 pkgrel=1
 pkgdesc="Dracut scripts and hooks for EndeavourOS"
 url=https://endeavouros.com
@@ -22,7 +22,7 @@ source=("dracut-rebuild"
 sha256sums=('38eb43c459afb5e6fc2bcf59dc308dc06bd0ee7d95a5ba8b6d580715f461639b'
             '12a6fcd72102ad381f53d50175382c2daaf4b044be9400485a9ad8b688227911'
             '5c8bfa7855f6901ef83d35ecdbae7cb5900465b7b60185592f4487f660d0d49d'
-            'deedd6f93f5138ff36a333311a7eb6e81fcdb6c96eb4969bc041c899383883f2'
+            '7c382983da97448b2a6928efb2dde55648446beb0f99bdb141f0654e311f2a19'
             '23109cdbaf01e3ee00b8e10e1d6252c5ff9b2c3f88cd20fdae5b0a7c210bc14f'
             '35ba4b4c82d5cceb6782c75f989bae36ba44ca626905b6db81908c1759eadfb0'
             '0cc0c8e6be929556a3f01af1ef0d2a4a59eff0875418eb774550a9fe7383f345'

@@ -3,7 +3,6 @@ Type = Path
 Operation = Install
 Operation = Upgrade
 Target = usr/lib/modules/*/vmlinuz
-Target = usr/lib/modules/*/pkgbase
 
 [Trigger]
 Type = Path
@@ -24,5 +23,3 @@ Description = Updating initramfs...
 When = PostTransaction
 Exec = /usr/share/libalpm/scripts/dracut-install
 NeedsTargets
-
-
