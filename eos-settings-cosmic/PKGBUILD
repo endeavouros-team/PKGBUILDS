@@ -1,22 +1,27 @@
 # Maintainer: joekamprad <joekamprad at endeavouros.com>
 
 pkgname=eos-settings-cosmic
-pkgver=1.4
+pkgver=2.0
 pkgrel=1
 pkgdesc="Cosmic settings for EndeavourOS user profiles"
 arch=("any")
 url="https://github.com/endeavouros-team/${pkgname}"
 license=("GPL-3.0-or-later")
 depends=('endeavouros-branding')
-makedepends=("git")
 source=("https://github.com/endeavouros-team/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('169082e7990449dd258df3c81d5d3b60708a9236c885a5dbb0ab2294af1aef01')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
+    # theme bundles, listed in COSMIC Settings > Appearance
+    install -d "${pkgdir}/usr/share/cosmic"
+    cp -r cosmic-bundles/. "${pkgdir}/usr/share/cosmic/"
+    # active look for new users
     install -d "${pkgdir}/etc/skel/.config"
     cp -r cosmic  "${pkgdir}/etc/skel/.config/"
     cp -r gtk-3.0 "${pkgdir}/etc/skel/.config/"
-    find "${pkgdir}/etc/skel/.config" -type d -exec chmod 755 {} +
-    find "${pkgdir}/etc/skel/.config" -type f -exec chmod 644 {} +
+    find "${pkgdir}/etc/skel/.config" "${pkgdir}/usr/share/cosmic" -type d -exec chmod 755 {} +
+    find "${pkgdir}/etc/skel/.config" "${pkgdir}/usr/share/cosmic" -type f -exec chmod 644 {} +
+    install -Dm644 dconf/user "${pkgdir}/etc/dconf/profile/user"
+    install -Dm644 dconf/00-eos-cosmic-fonts "${pkgdir}/etc/dconf/db/local.d/00-eos-cosmic-fonts"
 }
