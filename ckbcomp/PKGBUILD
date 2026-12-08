@@ -1,25 +1,29 @@
-#!/bin/bash
-
 # Maintainer: EndeavourOS-Team <info at endeavouros.com>
 
-# Upstream info:
+# Original PKGBUILD from:
 # Maintainer: aur.chaotic.cx
 # Contributor: Nissar Chababy <funilrys at outlook dot com>
 # Contributor: Jeroen Bollen <jbinero at gmail dot comau>
 
-pkgname=('ckbcomp')
+_pkgname="ckbcomp"
+pkgname="$_pkgname"
 pkgver=1.249
 pkgrel=1
 pkgdesc="Compile a XKB keyboard description to a keymap suitable for loadkeys or kbdcontrol"
 url="https://salsa.debian.org/installer-team/console-setup"
 license=('GPL-2.0-or-later')
 arch=('any')
+
 makedepends=('git')
-sha512sums=('0fe1c80d7eef65880a1e3e74f792b2806183ebca3d569db9745f76b5ac213f3f23424237957429f3fb1c1dfb255424544d8c0d996b91fa7e912bca8df9f7f5c3')
-source=("https://salsa.debian.org/installer-team/console-setup/raw/master/Keyboard/$pkgname")
-depends+=('perl')
+
+_pkgsrc="console-setup-$pkgver"
+_pkgext="tar.gz"
+source=("$_pkgsrc.$_pkgext"::"$url/-/archive/$pkgver/$_pkgsrc.$_pkgext")
+sha256sums=('15570cf19f6251da4c7e0a25745da7b8a7ab27092484ba166039d5da2b06c093')
 
 package() {
-    install -Dm755 $pkgname   "$pkgdir/usr/bin/$pkgname"
-    rm -f ../$pkgname                                          # cleanup
+  depends+=('perl')
+
+  cd "$_pkgsrc"
+  install -Dm755 Keyboard/ckbcomp -t "$pkgdir/usr/bin/"
 }
