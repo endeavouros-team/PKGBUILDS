@@ -9,7 +9,7 @@ url="https://github.com/endeavouros-team/${pkgname}"
 license=("GPL-3.0-or-later")
 depends=('endeavouros-branding')
 source=("https://github.com/endeavouros-team/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('169082e7990449dd258df3c81d5d3b60708a9236c885a5dbb0ab2294af1aef01')
+sha256sums=('f5b1d5ac3bb7ddf18fc123b70a0c95ef849e2a97786ab01650f8b235ed248aa3')
 
 package() {
     cd "${srcdir}/${pkgname}-${pkgver}"
