@@ -4,7 +4,7 @@
 
 pkgname=eos-update
 pkgdesc="A package updater with additional features for EndeavourOS"
-pkgver=26.11.12
+pkgver=26.12
 pkgrel=1
 arch=('any')
 license=('GPL')
@@ -50,7 +50,7 @@ source=(
     "$_url/btr_${pkgname}_zh_CN"
 )
 
-sha512sums=('11bd8800f26ffcdec9535a91e9506880b59f355c41d5c96a328882e6cf4788b76c06830fa90a2fbe077b3b32f2dcfdae42321e7a48d42dc3398adb66808f7f93'
+sha512sums=('3dd527cf4129486c82c2b972abb194250b9f526c849d80512110724ef204c7172195a751f2bf99ea96614d718570c1364d8567f54baffefcac8e7b9a666c3195'
             'cc855e68f9b1d2b258335bd868dfe813354a21fde95a771d67a528714b4f21bd158637c021f73c75eea014ad8a68294f6d151a968714d062d4ecb42a64e0cc7b'
             '2a2508df7fe084c5ac9b33dbc6894e5d7a3156ffa707ac4f2ed4ce148b9b16c94be9a50d19501edd4e128189d80b15aa8b66224b1d5deeb5063f397f9487853a'
             '46c987bb0c48042aea7d1d072ba4833c098fa4289a0329ed448d92831c9f76f2dfd5b6cc15ae6b0041eeffc4d61d0077c32d6de118303a88ae7cdaf3ba5b9e25'
