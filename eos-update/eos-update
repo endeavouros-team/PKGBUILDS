@@ -748,7 +748,7 @@ _EosUpdate_Main2() {
     Options "${args[@]}"
 
     if [ $eufast = yes ] ; then
-        eos-update-fast "${eufast_opt[@]}"
+        eos-update-fast "${eufast_opt[@]}" "$_BTR_lang_id_"
         case "$?" in
             2) echo2 "$(BTR sysup_no)" ; exit ;;
         esac

@@ -65,6 +65,7 @@ Main() {
     local ret_eos=$EXIT_UPDATES_NO
     local ret_aur=$EXIT_UPDATES_NO
     local disable_failed_mirror=no
+    local lang=""
 
     [ "$1" ] || Usage $EXIT_ERROR
 
@@ -75,8 +76,12 @@ Main() {
             --verbose)               ((verbose++)) ;;
             --reset-history | -r)    reset_history=yes ;;
             --disable-failed-mirror) disable_failed_mirror=yes ;;
+            -*) ;;
+            *)  lang="$arg" ;;
         esac
     done
+
+    source /usr/share/endeavouros/translations/bash-app-translate --appid="eos-update" --lang="$lang" || exit 1
 
     local lopts=verbose,arch,endeavouros,aur,help,reset-history,disable-failed-mirror
     local sopts=aeyhr
@@ -160,9 +165,9 @@ DiscoverUrlAndData() {
             exitcode=0
             continue
         fi
-        [ "$data" ]                            || { echo2 " -> no data from $url"; continue; }
-        [ "${data//[0-9]*/}" ]                 && { echo2 " -> $url data corrupt"; continue; }       # data must be numbers only
-        echo2 " -> successfully fetched for $os"
+        [ "$data" ]                            || { echo2 "$(BTR msg_data_unavailable "$url")"; continue; }
+        [ "${data//[0-9]*/}" ]                 && { echo2 "$(BTR msg_data_invalid "$url")"; continue; }       # data must be numbers only
+        echo2 "$(BTR msg_data_fetched_ok "$os")"
         return
     done
     DIE "fetching data from $os mirrors failed"

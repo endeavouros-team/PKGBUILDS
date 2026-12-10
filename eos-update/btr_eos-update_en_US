@@ -36,6 +36,10 @@ declare -A BTR_ARR=(
     warn_param_ignored      "parameter '%s' ignored."
 
     warn_arch_not_supported "sorry, architecture %s is not supported by this implementation"
+
+    msg_data_unavailable    " -> no data from %s"
+    msg_data_invalid        " -> %s data is invalid"
+    msg_data_fetched_ok     " -> data successfully fetched for %s"
 )
 
 

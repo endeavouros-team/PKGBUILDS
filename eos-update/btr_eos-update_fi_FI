@@ -28,4 +28,8 @@ declare -A BTR_ARR=(
     warn_param_ignored      "parametri '%s' hylättiin ja ohitettiin."
 
     warn_arch_not_supported  "valitan, tämä toteutus ei tue %s-arkkitehtuuria"
+
+    msg_data_unavailable    " -> %s: tieto ei saatavilla"
+    msg_data_invalid        " -> %s: ei saatu kunnollista tietoa"
+    msg_data_fetched_ok     " -> %s: OK"
 )
