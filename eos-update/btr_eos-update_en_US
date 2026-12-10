@@ -37,9 +37,28 @@ declare -A BTR_ARR=(
 
     warn_arch_not_supported "sorry, architecture %s is not supported by this implementation"
 
+    msg_fetch_data          "==> Fetching package update data"
+    msg_data_fetched_ok     " -> data successfully fetched for %s"
     msg_data_unavailable    " -> no data from %s"
     msg_data_invalid        " -> %s data is invalid"
-    msg_data_fetched_ok     " -> data successfully fetched for %s"
+    msg_aur_updates_exist   "AUR updates available.\n"
+    msg_no_aur_updates      "No AUR updates.\n"
+    msg_disable_mirror      "==> commenting out failed mirror"
+    msg_no_updates          "no updates\n"
+    
+    die_operations_missing  "operation(s) missing"
+    die_mirrors_not_added   "no mirrors configured in file %s!"
+    die_finding_url_failed  "getting proper %s URL from file %s failed"             # %s = Arch or EndeavourOS
+    die_get_data_failed     "fetching data from %s mirrors failed"
+    die_saving_history      "saving update history indicator failed."
+    die_saving_history1     "saving initial update history indicator failed."
+
+    die_prog_msg            "==> %s: error: %s\n\n"                                 # first %s = progname, second %s = message
+    
+    warn_get_data_failed    " -> fetching data from URL %s failed ([curl %s]: %s)"
+    
+    info_updates_possible   "updates are possible\n"                                # ... assuming any of the updateable packages is locally installed!
+    info_maybe_updates      "%s updates may be available.\n"                        # %s = Arch or EndeavourOS
 )
 
 

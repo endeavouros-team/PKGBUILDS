@@ -8,7 +8,7 @@ Operate() {
     opts=$(/bin/getopt -o=$sopts --longoptions=$lopts --name $progname -- "$@") || Usage $EXIT_ERROR
     eval set -- "$opts"
     eos-color info 2
-    echo2 "==> Fetching package update data"
+    echo2 "$(BTR msg_fetch_data)"
     eos-color reset 2
     while true ; do
         case "$1" in
@@ -33,9 +33,9 @@ Operate() {
                 ShowResult "yay -Qua" "-"
                 if yay -Qua >/dev/null ; then
                     ret_aur=$EXIT_UPDATES_YES
-                    Verbose "AUR updates available.\n"
+                    Verbose "$(BTR msg_aur_updates_exist)"
                 else
-                    Verbose "No AUR updates.\n"
+                    Verbose "$(BTR msg_no_aur_updates)"
                 fi
                 ;;
             -h | --help) Usage $EXIT_UPDATES_NO ;;
@@ -47,7 +47,7 @@ Operate() {
         esac
         shift
     done
-    [ "$op" ] || DIE "operation(s) missing"
+    [ "$op" ] || DIE "$(BTR die_operations_missing)"
 }
 
 Main() {
@@ -122,7 +122,7 @@ GetArchPart() {
 DisableMirror() {
     local mirror="$1"
     local mlfile="/etc/pacman.d/$ml"
-    Warning "==> commenting out failed mirror"
+    Warning "$(BTR msg_disable_mirror)"
     sudo sed -i "$mlfile" -e "s|^\(Server[ ]*=[ ]*$mirror\)|#### \1|"
 }
 
@@ -130,7 +130,7 @@ GetUrlFromMirrorsFile() {
     local count="$1"
     [ "$count" ] || count=1
     url=$(grep -m$count "^Server = " /etc/pacman.d/$ml | tail -n1)
-    [ "$url" ] || DIE "/etc/pacman.d/$ml has no mirrors configured!"
+    [ "$url" ] || DIE "$(BTR die_mirrors_not_added "/etc/pacman.d/$ml")"  # "/etc/pacman.d/$ml has no mirrors configured!"
     url=${url#*= }
 }
 
@@ -155,12 +155,13 @@ DiscoverUrlAndData() {
 
         case "$url" in
             http*) ;;
-            *) DIE "${FUNCNAME[0]}: getting proper $os URL failed" ;;
+            *) DIE "$(BTR die_finding_url_failed "$os" "/etc/pacman.d/$ml")" ;;
         esac
 
         data=$(curl --fail -Lsm 10 -o- "$url") || exitcode=$?
         if [ $exitcode -ne 0 ] ; then
-            Warning " -> fetching $url failed ([curl $exitcode]: $(curl-exit-code-to-string $exitcode))"
+            # Warning " -> fetching $url failed ([curl $exitcode]: $(curl-exit-code-to-string $exitcode))"
+            Warning "$(BTR warn_get_data_failed "$url" "$exitcode" "$(curl-exit-code-to-string "$exitcode")")"
             [ "$disable_failed_mirror" = yes ] && DisableMirror "$url_orig"
             exitcode=0
             continue
@@ -170,7 +171,7 @@ DiscoverUrlAndData() {
         echo2 "$(BTR msg_data_fetched_ok "$os")"
         return
     done
-    DIE "fetching data from $os mirrors failed"
+    DIE "$(BTR die_get_data_failed "$os")"
 }
 
 MainNext() {
@@ -212,12 +213,12 @@ MainNext() {
     if [ -f "$lastupdate_saved" ] ; then
         diff "$lastupdate" "$lastupdate_saved" >/dev/null
         if [ $? -eq 0 ] ; then   # && [ -e $right_after_boot_file ] ; then
-            Verbose "no updates\n"
+            Verbose "$(BTR msg_no updates)"
             rm -f "$lastupdate"
         else
             # touch $right_after_boot_file
 
-            Verbose "updates are possible\n"  # ... if any of the updates is locally installed!
+            Verbose "$(BTR info_updates_possible)"  # ... if any of the updateable packages is locally installed!
             case "$os" in
                 Arch)
                     Verbosex "    %-30s: %s\n" "$lastupdate"       "$(date --date="@$(head -n1 "$lastupdate")")"
@@ -228,12 +229,12 @@ MainNext() {
             ret=$EXIT_UPDATES_YES
             rm -f "$lastupdate_saved".*                              # delete old update indicators
             # mv "$lastupdate_saved" "$lastupdate_saved".old        || DIE "saving old update indicator failed."
-            mv "$lastupdate"       "$lastupdate_saved"            || DIE "saving new update indicator failed."
+            mv "$lastupdate"       "$lastupdate_saved"            || DIE "$(BTR die_saving_history)"              # was: "saving new update indicator failed."
         fi
     else
         ret=$EXIT_UPDATES_YES       # First time here? Then guess there are updates.
-        mv "$lastupdate" "$lastupdate_saved" || DIE "saving first update indicator failed."
-        Verbose "${os} updates may be available.\n"
+        mv "$lastupdate" "$lastupdate_saved" || DIE "$(BTR die_saving_history1)"                # "saving first update indicator failed."
+        Verbose "$(BTR info_maybe_updates "$os")"     # "${os} updates may be available.\n"
     fi
     return $ret
 }
@@ -267,7 +268,7 @@ printf2() {
     printf "$@" >&2
 }
 DIE() {
-    printf "%s: error: %s\n\n" "$progname" "$1" >&2
+    echo2 -e "$(BTR die_prog_msg "$progname" "$1")"
     Usage $EXIT_ERROR
 }
 Warning() {

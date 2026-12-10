@@ -29,7 +29,26 @@ declare -A BTR_ARR=(
 
     warn_arch_not_supported  "valitan, tämä toteutus ei tue %s-arkkitehtuuria"
 
+    msg_fetch_data          "==> Haetaan tietoja päivityksistä"
+    msg_data_fetched_ok     " -> %s: haku onnistui"
     msg_data_unavailable    " -> %s: tieto ei saatavilla"
     msg_data_invalid        " -> %s: ei saatu kunnollista tietoa"
-    msg_data_fetched_ok     " -> %s: OK"
+    msg_aur_updates_exist   "AUR-päivityksiä on saatavilla.\n"
+    msg_no_aur_updates      "Ei AUR-päivityksiä.\n"
+    msg_disable_mirror      "==> unohdetaan toimimaton peilipalvelin"
+    msg_no_updates          "ei päivityksiä\n"
+    
+    die_operations_missing  "operaatio(t) puuttuvat"
+    die_mirrors_not_added   "peilipalvelimia ei asetettu tiedostossa %s!"
+    die_finding_url_failed  "kunnollista %s:n URLia ei löydy tiedostosta %s"
+    die_get_data_failed     "tietojen saaminen %s:n peileistä epäonnistui"
+    die_saving_history      "päivityshistoriaindikaattorin tallennus epäonnistui."
+    die_saving_history1     "ensimmäisen päivityshistoriaindikaattorin tallennus epäonnistui."
+
+    die_prog_msg            "==> %s: virhe: %s\n\n"                                 # first %s = progname, second %s = message
+    
+    warn_get_data_failed    " -> datan hakeminen URL:sta %s epäonnistui ([curl %s]: %s)"
+    
+    info_updates_possible   "päivityksiä saattaa olla tarjolla\n"                   # ... assuming any of the updateable packages is locally installed!
+    info_maybe_updates      "%s:n päivityksiä saattaa olla tarjolla.\n"
 )
