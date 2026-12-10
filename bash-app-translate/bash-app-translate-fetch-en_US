@@ -1,0 +1,11 @@
+#!/bin/bash
+
+Main() {
+    local appname="$1"
+    local key="$2"
+
+    source /usr/share/endeavouros/translations/btr_${appname}_en_US || exit 1
+    echo -n "${BTR_ARR[$key]}"
+}
+
+Main "$@"

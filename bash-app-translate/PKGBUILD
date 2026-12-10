@@ -5,7 +5,7 @@
 
 pkgname=bash-app-translate
 pkgdesc="Add translation support for bash language apps"
-pkgver=26.1.15
+pkgver=26.1.16
 pkgrel=1
 arch=('any')
 license=('GPL')
@@ -18,13 +18,15 @@ _url="https://raw.githubusercontent.com/endeavouros-team/PKGBUILDS/master/$pkgna
 source=(
     "$_url/$pkgname"                        # contains functions needed for translations
     "$_url/${pkgname}-fallback"             # contains language fallback code
+    "$_url/${pkgname}-fetch-en_US"          # contains language fallback code
     "$_url/$pkgname.md"                     # user guide
     "$_url/$pkgname.conf"                   # user configurations
     "$_url/get-legacy-id-lang-translation"  # uses the legacy (Welcome's) implementation
     "$_url/eos-translators-please-check"    # only for translators to ad-hoc check their translation file
 )
-sha512sums=('ca7077d8f159af0b23d25166afa92814a59650c86ce4eda3f34fc303b6ef2c6f4229fe56a2d5c859a2d2f9701f02805e961b90e98b59c14f6eb4cce21e1e0346'
+sha512sums=('f84793e60083e855d12d66e0c2319cb5a3d3894727954ffebf9b89480321d2b17b6cbffa14122e98b54850546116ffbf13cace5fdbf96c3c680c9b676678c3c6'
             '4346076168d085672efab5584a32b4d480f295894a079e82a90ea1a66a816e21da81dd474108969172dbb827bf03750df6fe0256a9a4cdf83113b20dc0be8d15'
+            'd7f13e95dce0e1409cf07854aee9e1ff3e83bcd5240e048b64d213f76f99d7e7772ca1982922660cd9a7bd98cde2dd5f1854100916cf8e47063b80bcf589ee85'
             '90e914a7f30fc2b3b0893992a838a4b3316a95f4ab5e405abdc8e2db716d18a978dc7e6006bb633f8cbc2601b82c2fae313c42a4398a9692d2b3390a9a46274d'
             '07df69770dd98060e8d51c80cbfbff630f01114c28e211ac6d99daa89237a2b21572dbbe16a4ba54f1da85bc24775921bbb7055e414b878bad6c95e3667a4e8e'
             '7a0f882797b0592e2030c232dfdecd4d6246ff452889dfb44bd4f2122bf584e62380e9d870713ccba28a6eff0380a3da3b5885ca9021749acb9488a86a413b34'
@@ -39,7 +41,7 @@ package() {
             *.md)     install -Dm644 "$file"   "$pkgdir/usr/share/doc/$pkgname/$file" ;;
             eos-translators-please-check)
                       install -Dm755 "$file"   "$pkgdir/usr/local/bin/$file" ;;
-            get-legacy-id-lang-translation | *-fallback)
+            get-legacy-id-lang-translation | *-fallback | *-fetch-en_US)
                       install -Dm755 "$file"   "$pkgdir/usr/bin/$file" ;;
             *)        install -Dm644 "$file"   "$pkgdir/usr/share/endeavouros/translations/$file" ;;
         esac

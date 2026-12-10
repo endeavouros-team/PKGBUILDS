@@ -29,6 +29,10 @@ BTR() {
     local contents="${BTR_ARR[$akey]}"
     local params_consumed=0
     shift
+    if [ -z "$contents" ] ; then
+        # xy_XY translation for $akey not implemented, fall back to en_US for this key
+        contents="$(bash-app-translate-fetch-en_US "$_BTR_appname_" "$akey")"
+    fi
     case "$contents" in
         _MULTILINE_*)  __BTR_MULTILINE_ "$contents" "$@" ;;
         *)             __BTR_printf_    "$contents" "$@" ;;
@@ -169,6 +173,8 @@ if ! source "$_BTR_language_file_" ; then
     exit 1
 fi
 
+if false ; then   # don't delete them here, some special apps may use them...
 # Unset variables that are meant to be used only here.
 unset _BTR_lang_id_
 unset _BTR_language_file_
+fi
