@@ -239,6 +239,10 @@ declare -A BTR_ARR=(
 
 If these are not enough, the developer of a translation is advised to create similar assignments in the translation file as needed.
 
+### Checking for missing translation strings
+
+Use app `eos-translators-please-check` as an easy way to check if the `en_US` file contains (new) strings that need to be translated.
+
 ## The roles of the translation files
 
 The English translation (en_US) is considered to be the *reference* that others should copy and translate.
