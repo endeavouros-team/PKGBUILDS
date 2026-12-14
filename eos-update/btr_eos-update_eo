@@ -1,0 +1,55 @@
+#!/bin/bash
+
+# Esperanto translation for the strings of 'eos-update'.
+
+declare -A BTR_ARR=(
+    eup_msg_info            "informo"
+    eup_msg_warning         "averto"
+    eup_msg_error           "eraro"
+    eup_msg_helper_missing  "AUR-helpilo ne trovita"
+
+    die_result_failed       "malsukcesis"
+
+    msg_file_contains       "==> Speguloj nuntempe en %s"
+    msg_avail_mirrors       "    - disponeblaj:   %3s"
+    msg_unavail_mirrors     "    - nedisponeblaj: %3s"
+    msg_why_sys_running     "Ĝisdatigante."
+
+    tip_prog_purpose        "%s: pakaĵa ĝisdatigilo & pliaj funkcioj."
+    tip_used_command        "==> Komando: %s"
+    tip_all_done            "==> Finita!"
+
+    sysup_no                "Neniu ĝisdatigo."
+
+    filelock_err            "==> Dosiero %s estas uzata.\n    Kontrolu ĉu alia procezo ankoraŭ estras pakaĵojn."
+
+    warn_nvidia_chk_fail    "La kongrueca kontrolo inter 'kerno' (angle 'kernel') kaj la 'pelilo por Nvidia grafika procesoro' malsukcesis. Uzi DKMS versio de la pelilo eble helpus."
+    warn_param_ignored      "Parametro '%s' ignorita."
+
+    warn_arch_not_supported "pardonon, arkitekturo %s ne estas subtenata de tiu ĉi realigo"
+
+    msg_fetch_data          "==> Elŝutante datumojn pri pakaĵa ĝisdatigo"
+    msg_data_fetched_ok     " -> Sukcesis elŝuti datumojn por %s"
+    msg_data_unavailable    " -> Neniu datumo el %s"
+    msg_data_invalid        " -> Malvalidaj datumoj el %s"
+    msg_aur_updates_exist   "AUR-ĝisdatigoj disponeblaj.\n"
+    msg_no_aur_updates      "Neniu AŬR-ĝisdatigo.\n"
+    msg_disable_mirror      "==> komentigante malsukcesigintan spegulon"
+    msg_no_updates          "Neniu ĝisdatigo\n"
+
+    die_operations_missing  "Mankas operacioj aŭ operacio"
+    die_mirrors_not_added   "Neniu speguloj agorditaj en dosiero %s!"
+    die_finding_url_failed  "Malsukcesis preni ĝustan %s retadreson el dosiero %s"  # %s = Arch or EndeavourOS
+    die_get_data_failed     "Malsukcesis elŝuti datumojn el %s speguloj"
+    die_saving_history      "Malsukcesis konservi indikilon de ĝisdatigo-historio."
+    die_saving_history1     "Malsukcesis konservi komencan indikilon de ĝisdatigo-historio."
+
+    die_prog_msg            "==> %s: eraro: %s\n\n"                                 # first %s = progname, second %s = message
+
+    warn_get_data_failed    " -> malsukcesis elŝuti datumojn de retadreson %s ([curl %s]: %s)"
+
+    info_updates_possible   "ĝisdatigoj eblas\n"                                    # ... assuming any of the updateable packages is locally installed!
+    info_maybe_updates      "%s ĝisdatigoj eble estas disponeblaj.\n"               # %s = Arch or EndeavourOS
+)
+
+
