@@ -1,0 +1,93 @@
+#!/bin/bash
+
+# Esperanto translation for 'akm' strings.
+
+# shellcheck disable=2034,2190,2154,2183
+
+declare -A BTR_ARR=(
+    akm_title_choose      "Elekti"
+    akm_title_pkgname     "Pakaĵonomo"
+    akm_title_installed   "Instalita"
+    akm_title_stable      "Stabila"
+    akm_title_testing     "Beta"
+    akm_title_koname      "Kategorio de k.o."
+    akm_title_kovname     "Versio de k.o."
+
+    yad_s_title           "Simpla kern-administrilo"
+    yad_s_chl             "Ŝanĝoprotokolo"
+    yad_s_chltip          "Montri plej novajn ŝanĝojn de tiu ĉi programo"
+    yad_s_man             "Helpi"
+    yad_s_mantip          "Malfermas manlibron %s"
+    yad_s_cancel          "Nuligi"
+    yad_s_no_change       "Ŝanĝi nenion"
+    yad_s_run             "Ruli"
+    yad_s_make_change     "Fari viajn ŝanĝojn"
+
+    proc_title            "AKM-progreso"
+    proc_text             "Elŝutante informojn, bonvolu atendi..."
+
+    die_net_fail          "Reta permeso necesas.\nBonvolu kontroli la interretan konekton."
+    die_curl_fail         "Malsukcesis elŝuti informojn de %s.\n"
+    die_parse_error       "Ne povis analizi eligon de yad:\n'%s'\n"
+    die_func_fail         "Malsukcesis funkcio '%s'.\n"
+    die_internal_error    "Interna eraro, ne povis determini la rulantan kernon"
+    die_arch_fail         "Elŝuti informojn de https://archlinux.org malsukcesis$BTR_exclamation"
+
+    warn_odd_problem1     "==> Averto: eligo de yad havu precize unu linion, sed ĝi enhavas:\n'%s'\n"
+    warn_odd_problem2     "==> Averto: uzante la lastan linion:\n'%s'\n"
+
+    msg_progress_done     "Finita."
+    msg_not_installed     "Pardonon, pakaĵo '%s' ne estas instalita."
+
+    op_choose_tip         "Elektobutonoj por (mal)instalado de kernaj pakaĵoj"
+    op_pkgname_tip        "Nomo de kerna pakaĵo"
+    op_installed_tip      "Versioj de instalitaj kernaj pakaĵoj. La nune rulanta kerno estas <i>kursiva</i>. <b>Grasa</b> ĉeno indikas la plej novan version de kernel.org."
+    op_versions_stab_tip  "Versioj disponeblaj de la stabilaj deponejoj%s"
+    op_versions_test_tip  "Versioj disponeblaj de la betaj deponejoj%s"
+    op_ko_tip             "Kerna kategorio ĉe kernel.org"
+    op_ko_latest          "Plej nova versio montrata ĉe kernel.org"
+    op_in_use             " (nune uzata)"
+
+    item_not_available    "%s ne estas disponebla%s$BTR_exclamation"    # second %s not needed?
+
+    msg_detecting_kernel  "==> Informo: detektante disponeblajn kernajn pakaĵojn."
+    msg_conf_read         "==> Agorda dosiero %s legita."
+
+    t1a_str               "_MULTILINE_t1a"   # don't translate this line!
+    t1b_str               "_MULTILINE_t1b"   # don't translate this line!
+    t1c_str               "_MULTILINE_t1c"   # don't translate this line!
+)
+
+_MULTILINE_t1a=(
+    "Jen informoj pri <i>nune disponeblaj</i> Linux kernoj kiuj estas instalitaj aŭ povas esti instalitaj.\n"
+    "Instali aŭ malinstali kernajn pakaĵojn per la elektobutonoj en la plej liva kolumno.\n\n"
+    "<i>Bonvolu certigi ke la sistemo estas ĝisdata antaŭ ol komenci <b>%s</b></i>.\n"
+    "\n"
+)
+
+# Variables for aligning the output for _MULTILINE_t1b lines:
+BTR_item_length="-15"                              # "length" for the first "word" on some lines of _MULTILINE_t1b below
+BTR_empty_item=$(printf "%${BTR_item_length}s")    # BTR_item_length spaces
+#
+_MULTILINE_t1b=(
+    "Kolumnaj kapoj:\n"
+    "<tt>"
+    "    %${BTR_item_length}s Elektobutonoj por (mal)instalado de kernaj pakaĵoj.\n"
+    "    ${BTR_empty_item} La instalitaj pakaĵoj estas trovitaj je la komenco\n"
+    "    %${BTR_item_length}s Nomo de kerna pakaĵo.\n"
+    "    %${BTR_item_length}s Versioj de instalitaj kernaj pakaĵoj.\n"
+    "    ${BTR_empty_item} La nune rulanta kerno estas kursiva.\n"
+    "    ${BTR_empty_item} La plej nova versio de kernel.org estas grasa.\n"
+    "    %${BTR_item_length}s Versioj disponeblaj de la stabilaj deponejoj.\n"
+    "    %${BTR_item_length}s Versioj disponeblaj de la betaj deponejoj.\n"
+    "    %${BTR_item_length}s Kerna kategorio ĉe kernel.org.\n"
+    "    %${BTR_item_length}s Plej nova versio montrata ĉe kernel.org.\n\n"
+    "</tt>"
+)
+
+_MULTILINE_t1c=(
+    "La deponejo kiun vi nun uzas (stabila aŭ beta) estas kursiva (vidu ankaŭ /etc/pacman.conf).\n"
+    "Marki <b>%s</b> signifas, ke informoj ne estas disponeblaj.\n\n"
+    "Vidu dosieron <tt>%s</tt> por detaloj pri la agordoj.\n"
+)
+

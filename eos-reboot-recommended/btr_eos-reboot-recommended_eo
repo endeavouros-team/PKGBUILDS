@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# shellcheck disable=2190,2034
+
+# Esperanto translation for the eos-reboot-recommended package.
+
+declare -A BTR_ARR=(
+    # for eos-reboot-required2:
+    reboot_check_msg        "==> Kontrolante ĉu informi al la uzanto pri restartigo post ĝisdatigo de specifaj sistemaj pakaĵoj."
+    reboot_recommended      "    -> Jes, restartigo estas rekomendata."
+    error_running_kernel    "Ne povis determini la rulantan kernon"
+    error_privileges        "Pli alta permeso necesas."
+    error_settings_read     "Malsukcesis legi dosieron %s."
+    error_settings_source   "Malsukcesis ruli dosiero %s"   # also for eos-reboot-required3
+
+    # for eos-reboot-required3:
+    reboot_rec_header       "Restartigo estas rekomendata!"
+    reboot_rec_body         "Restartigo estas rekomendata pro la ĝisdatigo de bazaj sistemaj pakaĵoj."
+    reboot_popup_title      "EndeavourOS-sciigo"
+)
+
