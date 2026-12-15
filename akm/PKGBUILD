@@ -7,7 +7,7 @@ pkgname=akm
 pkgdesc="Arch kernel manager."
 url=https://github.com/endeavouros-team/PKGBUILDS/tree/master/$pkgname
 _url="https://raw.githubusercontent.com/endeavouros-team/PKGBUILDS/master/$pkgname"
-pkgver=26.11.3
+pkgver=26.12
 pkgrel=1
 arch=('any')
 license=('GPL')
@@ -18,16 +18,18 @@ source=(
     "$_url/$pkgname"
     "$_url/$pkgname.conf"
     "$_url/$pkgname.desktop"
-    "btr_${pkgname}_en_US"
     "btr_${pkgname}_cs_CZ"
+    "btr_${pkgname}_en_US"
+    "btr_${pkgname}_eo"
     "btr_${pkgname}_fi_FI"
     "btr_${pkgname}_sk_SK"
 )
 sha512sums=('ed884c233e8a706d1708dcbc85185feb175c90243fd089295ec81850ca09de4181744777034fa0446cb9c8a25ddf2c5f70a45ac7f47c0f2180c22ed93bfebc32'
             '9ab486eaa58857dfaf1d3b3838768b9c629f65709177544ad4602daf2752be9709a529abba359fe984a9f231688ae30bb7aa3df97a2c8d88fbb37742f5fd26f7'
             '9b66ac8d10a89adaa4c75bcaac70ec5a2f7c7c8161f2f55a632a678c1b1368b255559232b65cc52ff55dae7a7bda7e746995725acd51319aae727bfafe6ff5a9'
-            'e8dc693d506d38152008cdb448c46472f03809ee4c85d071aad069dd722e51981dd40f6cb8727e2ffb857cc810be88935ebc9838597098ce0e03a56a43049117'
             'd384d86f8c0e6eb50f10947784a37e021473a015c320359f6fdfbb0026a6d78ae33ece384eeeb55603e25e0fce9e97a1291da584eecb7a086d864ddbf22653fd'
+            'e8dc693d506d38152008cdb448c46472f03809ee4c85d071aad069dd722e51981dd40f6cb8727e2ffb857cc810be88935ebc9838597098ce0e03a56a43049117'
+            'e7108061920524ee2a7a640678a3a9e36d69d483036b84763a0b3277f630cdcd52a660c478b528def80c84d5247c7be34f5beda535e054f7b0325addf95c48d3'
             '32f5ccbee369b3231e73e28e5aeb407cbabb23e3bc99dc54ebc21323b0f23334883839d6737caab600165dc1ad7ab33f882dd4d72541a8866320ea0bfe944e08'
             '67c3abdc23041efedd3487c1a1957b020c2f4cff919e2c99844d10523fe44691f8f47d20b60efc8633c1d1a3b7520abc49a054d02752bd024faeb2358f74f54e')
 
