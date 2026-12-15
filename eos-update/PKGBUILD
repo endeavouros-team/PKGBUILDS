@@ -4,7 +4,7 @@
 
 pkgname=eos-update
 pkgdesc="A package updater with additional features for EndeavourOS"
-pkgver=26.12.2
+pkgver=26.12.3
 pkgrel=1
 arch=('any')
 license=('GPL')
@@ -19,6 +19,7 @@ optdepends=(
     "paru: alternative for AUR updates in eos-update"
     "arch-audit: for showing only packages that have already been fixed"
 )
+makedepends=(pandoc)
 
 backup=(etc/eos-update-other.bash etc/eos-update.conf)
 
@@ -41,6 +42,7 @@ source=(
     "$_url/btr_${pkgname}_cs_CZ"
     "$_url/btr_${pkgname}_de_DE"
     "$_url/btr_${pkgname}_en_US"
+    "$_url/btr_${pkgname}_eo"
     "$_url/btr_${pkgname}_es_ES"
     "$_url/btr_${pkgname}_fi_FI"
     "$_url/btr_${pkgname}_nl_NL"
@@ -62,6 +64,7 @@ sha512sums=('b4ab3ee4fe63981c02e3455f70fdd8dedb5cb982e544302a3f269f26a316c8e4a22
             'e57d5cde9f752a6d4f8e8438318f88638d4ce6926af50e676cc4e9304e87e2669e16e808f1dd04c6dc927f94bf1b0a224b1e63296a5e8b703de6a494ce97e8b1'
             '8bdc88b6e640e555b15607c75df9bd9c9d49edac50ff1ff604965edb0595aa54010a4083e6d5fb5e08d295b8245632109bc394c45e0c5a8dd86080faa4e1cc51'
             '50b3bce4a74859ba9b7b17fde31235710c6488c361bc449584a963f736fb4e0e404f29ca0f4030c10e3f35a754ef1a37ab5af16337afae07b709abbed05fbf73'
+            '8c5a15e2b64a5477a36213ec9daf5994c0e16d6dd1a8f1d6c9f73e706e616cd640586592da1e69f2875f9c605baee58b2717e031cd5f10b1c5bd354cd61072e5'
             'b57460dc2e3251501384a87fb40f64fe9ecd26e9f03cf0778a15fa25fbcfa3bac8fc994e179a429557cbe150a240a49e6b65f38f05661e01d6c73dc4450a8e7e'
             '67066882ec76f003855522d16342fff7635e359cde279224bf87107c089076ce45dac8b9d8cce1631842ab7e349feab8cadb15e32122caa9b428064ad59e44af'
             'cfbeae3148176def59100df3d95e5bd06a34d34efa8cea4fe52e2973e0cb53bb0b03e865563bb274bf9b5be0d3999afe0e0b09a33506d665989973bc7d5258b8'
@@ -73,19 +76,19 @@ sha512sums=('b4ab3ee4fe63981c02e3455f70fdd8dedb5cb982e544302a3f269f26a316c8e4a22
 package() {
   local file src
 
-  # generate html doc
-  local -r required_pkg=pandoc-cli
-  if ! pacman -Q $required_pkg &>/dev/null ; then
-      echo "==> Error: cannot create eos-update-tips.html without package '$required_pkg'." >&2
-      return 1
-  fi
-  [ -e eos-update-tips.html ] || pandoc -f gfm eos-update-tips.md -o eos-update-tips.html
-
   for src in "${source[@]}" ; do
       file="${src##*/}"
       case "$file" in
-          *.md)                  file="${file%.md}.html"
-                                 install -Dm644 "$file"   "$pkgdir/usr/share/doc/$pkgname/$file" ;;
+          eos-update-tips.md)    # generate .html from .md, use package pandoc-cli
+                                 local pandoc_code=0
+                                 pandoc -f gfm eos-update-tips.md -o eos-update-tips.html || pandoc_code=$?
+                                 if [ $pandoc_code -ne 0 ] ; then
+                                     echo "==> error: building $pkgname: pandoc exit code $pandoc_code" >&2
+                                     return 1
+                                 fi
+                                 file="${file%.md}.html"
+                                 install -Dm644 "$file"   "$pkgdir/usr/share/doc/$pkgname/$file"
+                                 ;;
           *.desktop)             install -Dm644 "$file"   "$pkgdir/usr/share/applications/$file" ;;
           *.completion)          install -Dm644 "$file"   "$pkgdir/usr/share/bash-completion/completions/${file%.completion}" ;;
           *.bash)                install -Dm644 "$file"   "$pkgdir/etc/$file" ;;
