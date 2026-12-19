@@ -2,7 +2,7 @@
 # Contributor: joekamprad <joekamprad at endeavouros.com>
 
 pkgname=eos-settings-plasma
-pkgver=2.2
+pkgver=2.3
 pkgrel=1
 pkgdesc="Plasma settings and theme for EndeavourOS"
 arch=('any')
@@ -10,7 +10,7 @@ url="https://github.com/endeavouros-team/$pkgname"
 license=('GPL3')
 depends=('plasma-workspace' 'endeavouros-branding')
 source=("$pkgname-$pkgver.tar.gz::$url//archive/refs/tags/$pkgver.tar.gz")
-sha256sums=('1debad1f1113734da746b1bac14e3b492e770ba35a7e3e430e79bdc9e4c60c11')
+sha256sums=('d0c99200dd34b67170d895ba77fd3b35372f96f161dbca69c6ece044c56193a1')
 
 package() {
 	cp -r "${srcdir}/${pkgname}-${pkgver}"/{usr,etc} "${pkgdir}/."
