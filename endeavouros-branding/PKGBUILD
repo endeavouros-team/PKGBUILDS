@@ -2,7 +2,7 @@
 
 pkgname=endeavouros-branding
 _srcname=Branding
-pkgver=26.03.1.1
+pkgver=26.12.1.1
 pkgrel=1
 pkgdesc='Default EndeavourOS background images and icons'
 arch=('any')
@@ -11,7 +11,7 @@ provides=('endeavouros-theming')
 url='https://www.endeavouros.com'
 license=('GPL3')
 source=("https://github.com/endeavouros-team/Branding/archive/refs/tags/${pkgver}.tar.gz")
-sha512sums=('341d4e0cddb04d23fb1f0c5fdad0cc69e9cd0a7629a9b7433f2bc93dbca391275ce9dfe7375376956f6501db0a8f88af15843c7ba77c2d3134dce2c77b40d19f')
+sha512sums=('effff143b0382f2f6d3db686242127d98841ca0ab7eb62cf44d127f56d1844dbba9fc851c6c9c45b2a8b2c7ae0679bd41a3c1af15f35d3d70e2c71d437e19981')
 
 package() {
   cd "$srcdir/$_srcname-$pkgver"
