@@ -271,7 +271,7 @@ ShowRankResults() {
     #local header=("MIRROR-URL" "UPDATED-AT" "FETCH-TIME")
     #local underline=("${header[0]//[A-Z-]/\~}" "${header[1]//[A-Z-]/\~}" "${header[2]//[A-Z-]/\~}")
     
-    local -r header="MIRROR-URL|UPDATED-AT (date/24h)|FETCH-TIME"
+    local -r header="MIRROR-URL|UPDATED-AT (date-24h)|FETCH-TIME"
     local -r underline="${header//[\/ ()hdate24A-Z-]/\~}"
     {
         echo "# ${header[*]}"
