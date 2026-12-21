@@ -370,12 +370,17 @@ FetchIsoFiles() {
         url="${urls[$ix]}"
         target="${targets[$ix]}"
 
-        if [ -e "$target" ] ; then
+        if [ "$getter" = aria2c ] && [ -e "$target.aria2" ] ; then
+            # aria2c control file exists: interrupted download, resume it without asking
+            echo2 "==> Resuming interrupted download of ${target##*/} ..."
+        elif [ -e "$target" ] ; then
             # shellcheck disable=2162
             read -p "${target} exists, download again (y/N)? " reply
             case "$reply" in
                 "" | [Nn]*) continue ;;
             esac
+            # aria2c -c would treat a complete file as done, so remove it first
+            [ "$getter" = aria2c ] && rm -f "$target"
         fi
 
         # Only prompt the user if it is NOT a checksum file
