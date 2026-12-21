@@ -498,7 +498,7 @@ Main()
         if [ -e "$xlogfile" ] ; then
             cmd_X_events="cat $xlogfile"
         else
-            WarningMsg "file ${xlogfile} does not exist"
+            : #WarningMsg "file ${xlogfile} does not exist"
         fi
     fi
 
