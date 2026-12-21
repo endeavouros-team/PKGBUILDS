@@ -42,6 +42,8 @@ Main() {
     case "$APP" in
         curl) data=$(/bin/curl --fail -Lsm 30 -o- -u "$HELLO" "$dir")                      || DIE "Failed fetching the info page '$dir'." "$?" ;;
         wget) data=$(/bin/wget -qO - --user "${HELLO%:*}" --password "${HELLO#*:}" "$dir") || DIE "Failed fetching the info page '$dir'." "$?" ;;
+        aria2 | aria2c)  # aria2c cannot write to stdout, use curl for the directory listing
+              data=$(/bin/curl --fail -Lsm 30 -o- -u "$HELLO" "$dir")                      || DIE "Failed fetching the info page '$dir'." "$?" ;;
     esac
     echo "$data" > /tmp/foo1
     data=$(echo "$data" | grep -P 'alt="\[   \]"|alt="\[DIR\]"|alt="\[TXT\]"')

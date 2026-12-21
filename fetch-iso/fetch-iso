@@ -34,6 +34,8 @@ GetInfoPage() {
         case "$getter" in
             curl) /bin/curl --fail -Lsm 30 -o"$datafile" -u "$HELLO" "$URLBASE"                 || DIE "failed fetching the info page '$URLBASE'." ;;
             wget) /bin/wget -qO "$datafile" --user "$ACCOUNT" --password "$PASSWORD" "$URLBASE" || DIE "failed fetching the info page '$URLBASE'." ;;
+            aria2c)  # aria2c cannot write to stdout, so the small info page is fetched with curl
+                  /bin/curl --fail -Lsm 30 -o"$datafile" -u "$HELLO" "$URLBASE"                 || DIE "failed fetching the info page '$URLBASE'." ;;
         esac
         [ "$1" != "-q" ] && echo2 "==> Info about available downloads refreshed."
     fi
@@ -63,6 +65,7 @@ Options:
     --show-config        Output the name of the config file of $progname.
     --curl               Use curl as the helper app.
     --wget               Use wget as the helper app.
+    --aria2              Use aria2c as the helper app (split download with multiple connections).
 
 Tip1: Write a config file at $configfile2. It must contain variables
       URLBASE, ACCOUNT, PASSWORD, and optionally TARGETDIR with their proper values.
@@ -105,7 +108,7 @@ AskConfigValues() {
     AskValue "Remote account"                 ACCOUNT   ""
     AskValue "Remote password"                PASSWORD  ""
     AskValue "Local download folder$dl"       TARGETDIR "${dldir/$HOME/\~}"
-    AskValue "Downloader app (wget)"          APP       "wget"
+    AskValue "Downloader app (wget|curl|aria2c)" APP    "wget"
 
     printf "%s\n" "${values[@]}" > "$configfile"
 }
@@ -144,7 +147,7 @@ DumpOptions() {
 Options() {
     # "Bind" long option to its short option. This is used in DumpOptions().
     # Short option starts with '/'.
-    local OPTS="help/h,dump-options,show-files,edit-config,show-config,curl/c,wget/w"          # syntax: "aaa/a,bbb:/b:,ccc:,ddd"
+    local OPTS="help/h,dump-options,show-files,edit-config,show-config,curl/c,wget/w,aria2/a"          # syntax: "aaa/a,bbb:/b:,ccc:,ddd"
 
     # shellcheck disable=2155
     local sopts="$(echo "$OPTS" | sed -E 's|[^/]*/(.[:]*)[^/]*|\1|g')"
@@ -164,6 +167,7 @@ Options() {
             --show-config)    ShowConfigFile;                               exit 0 ;;
             --curl | -c)      getter=curl                                          ;;
             --wget | -w)      getter=wget                                          ;;
+            --aria2 | -a)     getter=aria2c                                        ;;
             --help | -h)      Usage;                                        exit 0 ;;
         esac
         shift
@@ -202,7 +206,8 @@ ReadConfig() {
         DIE2 "HELLO or ACCOUNT/PASSWORD have no proper value in $configfile2"
     fi
     case "$APP" in
-        curl | wget) getter="$APP" ;;
+        curl | wget)     getter="$APP" ;;
+        aria2 | aria2c)  getter=aria2c ;;
     esac
     case "$TARGETDIR" in
         "") DIE2 "TARGETDIR has no value in $configfile2" ;;
@@ -214,10 +219,10 @@ ReadConfig() {
     [ -w "$TARGETDIR" ] || DIE "cannot write to TARGETDIR ($TARGETDIR)"
 
     case "$getter" in
-        curl | wget)
+        curl | wget | aria2c)
             [ -x /bin/$getter ] || DIE "$getter not installed" ;;
         *)
-            DIE2 "value '$getter' for APP in $configfile2 is not supported. Use either 'wget' or 'curl'." ;;
+            DIE2 "value '$getter' for APP in $configfile2 is not supported. Use 'wget', 'curl' or 'aria2c'." ;;
     esac
 }
 
@@ -243,7 +248,7 @@ Main() {
     local exitcode=0
     local file
     local datafile=/tmp/$progname.tmp   # remove this if new files should be available
-    local getter=wget                   # curl or wget
+    local getter=wget                   # curl, wget or aria2c
     local urls=()
     local targets=()
     local cleanup_files=()
@@ -365,12 +370,17 @@ FetchIsoFiles() {
         url="${urls[$ix]}"
         target="${targets[$ix]}"
 
-        if [ -e "$target" ] ; then
+        if [ "$getter" = aria2c ] && [ -e "$target.aria2" ] ; then
+            # aria2c control file exists: interrupted download, resume it without asking
+            echo2 "==> Resuming interrupted download of ${target##*/} ..."
+        elif [ -e "$target" ] ; then
             # shellcheck disable=2162
             read -p "${target} exists, download again (y/N)? " reply
             case "$reply" in
                 "" | [Nn]*) continue ;;
             esac
+            # aria2c -c would treat a complete file as done, so remove it first
+            [ "$getter" = aria2c ] && rm -f "$target"
         fi
 
         # Only prompt the user if it is NOT a checksum file
@@ -393,6 +403,9 @@ FetchIsoFiles() {
                 targetopt="-O$target"
                 /bin/wget -q "$targetopt" --show-progress --user "$ACCOUNT" --password "$PASSWORD" "$url" || exitcode=$?
                 [ $exitcode = 0 ] || DIE "downloading $url failed, exit code $exitcode from 'wget'" "$exitcode"
+                ;;
+            aria2c)
+                FetchWithAria2 "$url" "$target"
                 ;;
         esac
 
@@ -444,8 +457,25 @@ FetchIsoFile() {                      # old implementation, not tested, still wo
                 /bin/wget -q "$targetopt" --show-progress --user "$ACCOUNT" --password "$PASSWORD" "$url" || exitcode=$?
                 [ $exitcode = 0 ] || DIE "downloading $url failed, exit code $exitcode from 'wget'" "$exitcode"
                 ;;
+            aria2c)
+                FetchWithAria2 "$url" "$file"
+                ;;
         esac
     done
+}
+
+FetchWithAria2() {
+    # Split download using multiple connections; -c resumes an interrupted download.
+    local -r url="$1"
+    local -r target="$2"
+    local aria2_opts=(
+        -x 16 -s 16 -k 1M -c
+        --console-log-level=warn --summary-interval=0 --download-result=hide
+        --http-user="$ACCOUNT" --http-passwd="$PASSWORD"
+        -d "${target%/*}" -o "${target##*/}"
+    )
+    /bin/aria2c "${aria2_opts[@]}" "$url" || exitcode=$?
+    [ $exitcode = 0 ] || DIE "downloading $url failed, exit code $exitcode from 'aria2c'" "$exitcode"
 }
 
 CheckTheSum() {
