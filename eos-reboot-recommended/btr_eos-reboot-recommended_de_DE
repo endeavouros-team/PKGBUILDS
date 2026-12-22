@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# shellcheck disable=2190,2034
+
+# German translation for the eos-reboot-recommended package.
+
+declare -A BTR_ARR=(
+    # for eos-reboot-required2:
+    reboot_check_msg        "==> Prüfen, ob der Benutzer nach bestimmten System-Paket-Upgrades über einen Neustart informiert werden soll."
+    reboot_recommended      "    -> Ja, ein Neustart wird empfohlen."
+    error_running_kernel    "Laufender Kernel kann nicht ermittelt werden"
+    error_privileges        "Erhöhte Berechtigungen erforderlich."
+    error_settings_read     "Datei %s konnte nicht gelesen werden."
+    error_settings_source   "Datei %s konnte nicht eingebunden werden."   # also for eos-reboot-required3
+
+    # for eos-reboot-required3:
+    reboot_rec_header       "Neustart wird empfohlen!"
+    reboot_rec_body         "Aufgrund der Aktualisierung von Kernsystem-Paketen wird ein Neustart empfohlen."
+    reboot_popup_title      "EndeavourOS-Benachrichtigung"
+)
+

@@ -6,7 +6,7 @@
 
 pkgname=eos-reboot-recommended
 pkgdesc="Notify if a reboot is recommended after system upgrade."
-pkgver=26.12
+pkgver=26.12.1
 pkgrel=1
 arch=('any')
 license=('GPL')
@@ -28,6 +28,7 @@ source=(
   "$_url/eos-reboot-recommended.hook"
 
   "$_url/btr_eos-reboot-recommended_cs_CZ"
+  "$_url/btr_eos-reboot-recommended_de_DE"
   "$_url/btr_eos-reboot-recommended_en_US"
   "$_url/btr_eos-reboot-recommended_eo"
   "$_url/btr_eos-reboot-recommended_es_ES"
@@ -45,6 +46,7 @@ sha512sums=('ac796f35c2b7f2346f9baea6a27abdafa3473bedd3ba1c1d37b5dcb219fa5c56014
             '00557e96e9b5155424e83ae87fb242dc23968d79e63ea8831bddaf697ef5267351bc7fa2a7343b6a5c9aadaf170759e62ee1210f3dce839e395c51b00eb13d2f'
             '8a4d5be006977900dda67c1d71cf401d03ad799440ff4df6e2f2dac419e07ab36888e794c78b9530635adb703eb936da83084df06f842885bb1fe31cb817e9bd'
             'b9a1e5d40a83c79ac7e55fbc7c25b0cf19cd37ba4a9dc4536d37528f4fd3e14e66d8860f029d4448b9d8604a7eab7f9556d14b05c2d0f44ec0541fc529e020d8'
+            '3ced4099a8be9f28719359cd1d96fe833ceb097bfd89cf2c3dd4ed85e42163f9775b05093ed115b56209860480ee80e337c87cc4e778300457b8a7e301c0e2a6'
             'fb835ca6d67fa509a9d384f745dc351f3e27248612c446f4f9f5e39b05dcf5eaaa536e0f9d77b8528ec8dbaac5343c5468dab1b29af19c356b1e3aae8d8c2281'
             'b09dd8ad494721935caf7373b1f1125241ec64e1f79634f9cf3812f5cbfdc42fb07e4a577cc9a64273c923212188a24e8b3c3ce9197e9c0ae7dba46cf5a453db'
             '824f19e85af687f508b2e007dceebaeeb632d29cea6059d9b98fc89d5ee1d1e6164a28c6d187eaaa6d152467cfd61e9049aa383ae26f298737bf2837eeb25fcc'
