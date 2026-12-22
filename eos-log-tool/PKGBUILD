@@ -3,7 +3,7 @@
 pkgname=eos-log-tool
 pkgdesc="Gathers selected system logs and sends them to the internet."
 url="https://github.com/endeavouros-team/PKGBUILDS/raw/master/$pkgname"
-pkgver=26.12
+pkgver=26.12.1
 pkgrel=1
 
 arch=('any')
@@ -30,7 +30,7 @@ source=(
     $pkgname.desktop
     $pkgname.conf
 )
-sha512sums=('422f09149b8b25b4f2bc3414f5ce5814c249b6de5a2efa51c571137df026d05c9dc9a5e36671762117c36704a947e437ad1cb832f5c1dabb2ed13240d3f3745a'
+sha512sums=('76cada5d976eee90de45ac2a4aeb8331123f93a211a053687d7c49fa63a99eea21c24caf10755e850305d21e4b71bbd40617f9ae1d5ca47cdb35ca7c1534fb06'
             'db601dd58eecd858e864bcd32c69b046dfa77a9eefc1de117c1986f21f82a3c69a34fd2778571695038e97eb4f6d8ef961f9c1e76067580d81b3279a4345689b'
             '781f2d48101d0a0a23da049ccbaa70d3da30dda7e2e31458bcb671ceb25721dec86c7f32d87245554e5a3043cdf35fd9664761efe0a8cc82aeb982055488d229')
 
