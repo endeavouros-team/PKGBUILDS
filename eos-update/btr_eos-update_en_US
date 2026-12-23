@@ -59,6 +59,8 @@ declare -A BTR_ARR=(
     
     info_updates_possible   "updates are possible\n"                                # ... assuming any of the updateable packages is locally installed!
     info_maybe_updates      "%s updates may be available.\n"                        # %s = Arch or EndeavourOS
+
+    warn_opt_file_problem   "option %s is used but file %s cannot be read"
 )
 
 

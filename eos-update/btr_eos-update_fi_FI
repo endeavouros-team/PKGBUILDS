@@ -51,4 +51,6 @@ declare -A BTR_ARR=(
     
     info_updates_possible   "päivityksiä saattaa olla tarjolla\n"                   # ... assuming any of the updateable packages is locally installed!
     info_maybe_updates      "%s:n päivityksiä saattaa olla tarjolla.\n"
+
+    warn_opt_file_problem   "valitsin %s on käytössä mutta tiedostoa %s ei voi lukea"
 )

@@ -508,7 +508,7 @@ Options() {
 }
 
 Usage() {
-    echo \
+    echo2 \
 "$progname is a package updater for EndeavourOS and Arch.
 
 $progname is implemented as a wrapper around commands pacman and optionally yay/paru.
@@ -606,8 +606,7 @@ Options:
                               sudo nano \$($progname --conf-filename)
 
 Tip: preferred options can be added to variable EOS_UPDATE_OPTIONS in file $eosupdateconf.
-
-" >&2
+"
     [ "$1" ] && exit "$1"
 
     # Removed options:
@@ -651,7 +650,7 @@ RunUserCommands() {
         if [ -r "$otherUpdatesFile" ] ; then
             bash "$otherUpdatesFile" "$when"
         else
-            [ $((runusercommands_warning_count++)) -eq 0 ] && WARN "script $otherUpdatesFile does not exist"
+            WARN "$(BTR warn_opt_file_fail "--other-updates" "$otherUpdatesFile")"
         fi
     fi
 }
@@ -712,7 +711,6 @@ _EosUpdate_Main2() {
     local eufast=no
     local eufast_opt=(--arch --endeavouros)
     local paccache_limit=""
-    local runusercommands_warning_count=0         # limit warnings to 1 from RunUserCommands
     local use_config_file=yes
     local EOS_UPDATE_OPTIONS=()
     local args=("$@")
