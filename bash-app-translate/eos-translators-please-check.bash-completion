@@ -1,0 +1,29 @@
+# bash completion for eos-translators-please-check        -*- shell-script -*-
+
+_eos_translators_please_check_complete() {
+    COMPREPLY=( $(compgen -W "$1" -- "$cur") )
+    [[ $COMPREPLY == *= ]] && compopt -o nospace
+}
+
+_eos_translators_please_check_() 
+{
+    local cur prev
+    local words cword split
+    _init_completion -s || return
+
+    local prev2="${prev##*/}"
+
+    case "$prev2" in
+        eos-translators-please-check)
+            local appnames=()
+            readarray -t appnames < <(/bin/ls /usr/share/endeavouros/translations/btr_* | /bin/sed -E -e 's|.*/||' -e 's|btr_([^_]+)_.+|\1|' | sort -u)
+            _eos_translators_please_check_complete "${appnames[*]}"
+            ;;
+        *)
+            local locales=()
+            readarray -t locales < <(/bin/ls /usr/share/endeavouros/translations/btr_${prev2}_* | /bin/sed 's|.*/||' | sed -E 's|btr_([^_]+)_(.+)|\2|')
+            _eos_translators_please_check_complete "${locales[*]}"
+            ;;
+    esac
+}
+complete -F _eos_translators_please_check_    eos-translators-please-check
