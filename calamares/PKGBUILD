@@ -16,7 +16,7 @@ depends=( 'qt6-svg' 'qt6-webengine' 'yaml-cpp' 'networkmanager' 'upower' 'kcorea
 'kwidgetsaddons' 'kpmcore' 'squashfs-tools' 'rsync' 'pybind11' 'python-toml' 'cryptsetup' 'doxygen' 'dmidecode' \
 'gptfdisk' 'hwinfo' 'kparts' 'polkit-qt6' 'python' 'solid' 'qt6-tools' 'libpwquality' 'ckbcomp' 'qt6-declarative' )
 provides=("calamares")
-options=(!strip !emptydirs)
+options=(!emptydirs)
 source=("https://github.com/endeavouros-team/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
 
 sha256sums=('bf4596c0f5c0674b64eddf6f67dd6422131fc88b400a09de8a46833f9acd86b2')
