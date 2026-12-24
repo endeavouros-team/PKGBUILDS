@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# shellcheck disable=2190,2034
+
+# Japanese translation for the eos-reboot-recommended package.
+
+# Translators!
+#   1. Please translate only the "double quoted" strings.
+#   2. Please change the end of your translation filename according to the value of $LANG (see: echo $LANG).
+#      Examples:
+#          LANGUAGE   FILENAME               COMMENT
+#          English    btr_"appname"_en_US    If value of LANG starts with "en_US".
+#          Finnish    btr_"appname"_fi_FI    If value of LANG starts with "fi_FI".
+#   3. Please don't translate or change the comments.
+# More info: https://github.com/endeavouros-team/PKGBUILDS/blob/master/bash-app-translate/bash-app-translate.md.
+
+
+declare -A BTR_ARR=(
+    # for eos-reboot-required2:
+    reboot_check_msg        "==> 特定のシステムパッケージの更新後に再起動の通知が必要か確認しています。"
+    reboot_recommended      "    -> はい、再起動を推奨します。"
+    error_running_kernel    "実行中のカーネルを特定できません"
+    error_privileges        "管理者権限が必要です。"
+    error_settings_read     "ファイル %s の読み込みに失敗しました。"
+    error_settings_source   "ファイル %s の読み込み（source）に失敗しました" # also for eos-reboot-required3
+
+    # for eos-reboot-required3:
+    reboot_rec_header       "再起動を推奨します！"
+    reboot_rec_body         "主要なシステムパッケージが更新されたため、再起動を推奨します。"
+    reboot_popup_title      "EndeavourOS からの通知"
+)
