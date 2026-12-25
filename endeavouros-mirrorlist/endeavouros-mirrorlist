@@ -56,6 +56,7 @@ Server = https://mirror.freedif.org/EndeavourOS/repo/$repo/$arch
 
 ## South Korea
 Server = https://mirror.funami.tech/endeavouros/repo/$repo/$arch
+Server = https://mirror4.krfoss.org/endeavouros/repo/$repo/$arch
 
 ## Sweden
 Server = https://mirror.accum.se/mirror/endeavouros/repo/$repo/$arch
