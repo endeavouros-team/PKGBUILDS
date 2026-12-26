@@ -1,7 +1,15 @@
 #!/bin/bash
 
-# Chinese translation for 'eos-update' strings.
-# eos-update 的中文翻译
+# English translation for the strings of 'eos-update'.
+
+# Translators!
+#   1. Please change only the "double quoted" strings.
+#   2. Please change the end of your translation filename according to the value of $LANG (see: echo $LANG).
+#      Examples:
+#          LANGUAGE   FILENAME               COMMENT
+#          English    btr_"appname"_en_US    If value of LANG starts with "en_US".
+#          Finnish    btr_"appname"_fi_FI    If value of LANG starts with "fi_FI".
+
 
 declare -A BTR_ARR=(
     eup_msg_info            "信息"
@@ -11,20 +19,46 @@ declare -A BTR_ARR=(
 
     die_result_failed       "失败"
 
-    msg_file_contains       "==> %s 包含"
-    msg_avail_mirrors       "    - 可用镜像:   %s"
-    msg_unavail_mirrors     "    - 不可用镜像: %s"
+    msg_file_contains       "==> 镜像当前在 %s "
+    msg_avail_mirrors       "    - 可用:   %3s"
+    msg_unavail_mirrors     "    - 不可用: %3s"
     msg_why_sys_running     "更新中。"
 
-    tip_prog_purpose        "%s: 更新包以及一些额外的功能。"
+    tip_prog_purpose        "%s: 包更新工具，还有一些额外功能。"
     tip_used_command        "==> 命令: %s"
     tip_all_done            "==> 全部完成！"
 
-    sysup_no                "没有更新。"
+    sysup_no                "没有更新"
 
     filelock_err            "==> 文件 %s 仍在使用中。\n    请检查是否有其他进程仍在管理包。"
 
     warn_nvidia_chk_fail    "内核与 Nvidia GPU 驱动兼容性检查失败。使用 DKMS 版本的驱动或许能解决问题。"
     warn_param_ignored      "参数 '%s' 已被忽略。"
-)
 
+    warn_arch_not_supported "抱歉，%s 架构不被此实例支持"
+
+    msg_fetch_data          "==> 正在获取包更新数据"
+    msg_data_fetched_ok     " -> 已成功从 %s 获取数据"
+    msg_data_unavailable    " -> 没有来自 %s 的数据"
+    msg_data_invalid        " -> %s 数据无效"
+    msg_aur_updates_exist   "AUR 更新可用。\n"
+    msg_no_aur_updates      "没有 AUR 更新。\n"
+    msg_disable_mirror      "==> 正在注释掉失效镜像"
+    msg_no_updates          "没有更新\n"
+    
+    die_operations_missing  "没有操作"
+    die_mirrors_not_added   "文件 %s 中未配置镜像！"
+    die_finding_url_failed  "未能从文件 %s 获取正确的 %s URL"             # %s = Arch or EndeavourOS
+    die_get_data_failed     "未能从 %s 镜像获取数据"
+    die_saving_history      "未能保存更新历史标记。"
+    die_saving_history1     "未能保存初始更新历史标记。"
+
+    die_prog_msg            "==> %s: 错误: %s\n\n"                                 # first %s = progname, second %s = message
+    
+    warn_get_data_failed    " -> 未能从 URL %s 获取数据 ([curl %s]: %s)"
+    
+    info_updates_possible   "可能存在更新\n"                                # ... assuming any of the updateable packages is locally installed!
+    info_maybe_updates      "%s 可能存在可用更新。\n"                        # %s = Arch or EndeavourOS
+
+    warn_opt_file_problem   "已使用 %s 选项，但是无法读取文件 %s"
+)
