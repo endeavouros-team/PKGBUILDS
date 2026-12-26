@@ -6,7 +6,7 @@
 
 _prepare_arc-gtk-theme-eos() {
 
-    # VERSION: 1.1             # change this number when this file is modified!
+    # VERSION: 1.2             # change this number when this file is modified!
 
     local _pkgname_orig=arc-gtk-theme
     local _empty_prepare=no
@@ -50,6 +50,7 @@ EOF
 prepare() {
     cd \${_pkgname}-\${pkgver}
     _darker_text_color
+    _thunar_pathbar_fix
 }
 
 EOF
@@ -67,6 +68,7 @@ EOF
     # - change package_$pkgname() accordingly
     # - add conflicts
     # - make text color darker (needs an existing patch line in prepare() !!)
+    # - fix Thunar path bar glitch (animation/transition)
     # - change the 'url' value
 
     if [ "$_empty_prepare" = "yes" ] ; then
@@ -93,6 +95,23 @@ EOF
         find common -type f -exec sed -i "s/5c616c/111521/g" {} \;
         #find common -type f -exec sed -i "s/5c616c/111521/gI" {} \;
         # Note: case insensitive flag 'I' not really needed...
+    }
+
+    _thunar_pathbar_fix() {
+        # Thunar path bar glitch: https://github.com/jnsh/arc-theme/issues/229
+        # Disable animation/transition on Thunar toolbar buttons.
+        local _scss=common/gtk-3.0/sass/_applications.scss
+        if [ ! -f "$_scss" ] ; then
+            echo "Error: $_scss not found, upstream layout changed!" >&2
+            exit 1
+        fi
+        cat >> "$_scss" <<'EOF'
+
+.thunar toolbar.horizontal button {
+  animation: none;
+  transition: none;
+}
+EOF
     }
 }
 _prepare_arc-gtk-theme-eos
