@@ -1,0 +1,66 @@
+#!/bin/bash
+
+# Japanese translation for the strings of 'eos-update'.
+
+# Translators!
+#   1. Please change only the "double quoted" strings.
+#   2. Please change the end of your translation filename according to the value of $LANG (see: echo $LANG).
+#      Examples:
+#          LANGUAGE   FILENAME               COMMENT
+#          English    btr_"appname"_en_US    If value of LANG starts with "en_US".
+#          Finnish    btr_"appname"_fi_FI    If value of LANG starts with "fi_FI".
+
+
+declare -A BTR_ARR=(
+    eup_msg_info            "情報"
+    eup_msg_warning         "警告"
+    eup_msg_error           "エラー"
+    eup_msg_helper_missing  "AUR ヘルパーが見つかりません"
+
+    die_result_failed       "に失敗しました"
+
+    msg_file_contains       "==> 現在 %s に設定されているミラー"
+    msg_avail_mirrors       "    - 利用可能: %3s"
+    msg_unavail_mirrors     "    - 利用不可: %3s"
+    msg_why_sys_running     "更新中。"
+
+    tip_prog_purpose        "%s: 追加機能を備えたパッケージ更新ツール。"
+    tip_used_command        "==> コマンド: %s"
+    tip_all_done            "==> すべて完了しました！"
+
+    sysup_no                "更新はありません。"
+
+    filelock_err            "==> ファイル %s は使用中です。\n    他のプロセスがパッケージを操作中でないか確認してください。"
+
+    warn_nvidia_chk_fail    "「カーネル」と「NVIDIA GPU ドライバー」の互換性チェックに失敗しました。DKMS 版のドライバーを使用すると解決する場合があります。"
+    warn_param_ignored      "パラメーター '%s' は無視されました。"
+
+    warn_arch_not_supported "この機能はアーキテクチャ %s に対応していません"
+
+    msg_fetch_data          "==> パッケージ更新データの取得中"
+    msg_data_fetched_ok     " -> %s のデータを正常に取得しました"
+    msg_data_unavailable    " -> %s からのデータがありません"
+    msg_data_invalid        " -> %s のデータが無効です"
+    msg_aur_updates_exist   "AUR の更新があります。\n"
+    msg_no_aur_updates      "AUR の更新はありません。\n"
+    msg_disable_mirror      "==> データの取得に失敗したミラーをコメントアウト中"
+    msg_no_updates          "更新はありません\n"
+    
+    die_operations_missing  "更新確認の対象が指定されていません"
+    die_mirrors_not_added   "ファイル %s にミラーが設定されていません！"
+    die_finding_url_failed  "%s の適切な URL をファイル %s から取得できませんでした"    # %s = Arch or EndeavourOS
+    die_get_data_failed     "%s のミラーからデータを取得できませんでした"
+    die_saving_history      "更新状態を示す値の保存に失敗しました。"
+    die_saving_history1     "更新状態を示す初期値の保存に失敗しました。"
+
+    die_prog_msg            "==> %s: エラー: %s\n\n"                                    # first %s = progname, second %s = message
+    
+    warn_get_data_failed    " -> URL %s からデータを取得できませんでした ([curl %s]: %s)"
+    
+    info_updates_possible   "更新がある可能性があります\n"                              # ... assuming any of the updateable packages is locally installed!
+    info_maybe_updates      "%s の更新がある可能性があります。\n"                       # %s = Arch or EndeavourOS
+
+    warn_opt_file_problem   "オプション %s が指定されていますが、ファイル %s を読み込めません"
+)
+
+
