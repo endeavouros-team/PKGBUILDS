@@ -670,6 +670,9 @@ Options() {
                                         # [ $timeout -lt $timeout_default ] && timeout=$timeout_default
                                         test_all=yes
                                         EOS_IGNORED_MIRRORS=()
+                                        if [ "$EOS_RANKMIRRORS_INTERNAL_TESTING_TIMEOUT" ] ; then
+                                            timeout="$EOS_RANKMIRRORS_INTERNAL_TESTING_TIMEOUT"
+                                        fi
                                         ignored_mirrors=""
                                         show_original_list=no
                                         ;;
