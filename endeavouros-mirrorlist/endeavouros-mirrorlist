@@ -18,7 +18,6 @@ Server = https://mirror.b-interactive.com.au/endeavouros/repo/$repo/$arch
 ## Belgium
 Server = https://ftp.belnet.be/mirror/endeavouros/repo/$repo/$arch
 
-
 ## China
 Server = https://mirrors.tuna.tsinghua.edu.cn/endeavouros/repo/$repo/$arch
 Server = https://mirrors.jlu.edu.cn/endeavouros/repo/$repo/$arch
@@ -41,7 +40,6 @@ Server = https://fosszone.csd.auth.gr/endeavouros/repo/$repo/$arch
 
 ## India
 Server = https://mirror.albony.in/endeavouros/repo/$repo/$arch
-Server = https://mirror.del2.albony.in/endeavouros/repo/$repo/$arch
 Server = https://mirrors.nxtgen.com/endeavouros-mirror/repo/$repo/$arch
 
 ## Japan

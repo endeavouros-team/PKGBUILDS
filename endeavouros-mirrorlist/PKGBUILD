@@ -2,7 +2,7 @@
 # Earlier maintainers: Portergos Linux <portergoslinux@gmail.com>
 
 pkgname=endeavouros-mirrorlist
-pkgver=26.10
+pkgver=26.12
 pkgrel=1
 pkgdesc="EndeavourOS mirrorlist"
 arch=('any')
@@ -17,7 +17,7 @@ conflicts_aarch64=(endeavouros-arm-mirrorlist)
 conflicts_armv7h=(endeavouros-arm-mirrorlist)
 
 source=($_url/$pkgname)
-sha512sums=('92c51f11f7fff50cc87582022039a8ed06e0b0084997e8d514d6c1a48fb627e53609b808436d063bc9baef3895526705b358dfc4893f6ca63cec24c741d5002c')
+sha512sums=('e0a7ce289c7a75f49a9ae373ff5cb83cf1b7ba89cc6f15258cefa029260b692507ed8508fec46722a9682af378522d0d568ff09948056e02e8da11194670adb4')
 
 package() {
  install -Dm644 "$srcdir/$pkgname" "$pkgdir/etc/pacman.d/$pkgname"
