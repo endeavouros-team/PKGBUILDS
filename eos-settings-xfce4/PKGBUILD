@@ -1,7 +1,7 @@
 # Maintainer: joekamprad <joekamprad at endeavouros.com>
 
 pkgname=eos-settings-xfce4
-pkgver=3.4
+pkgver=3.5
 pkgrel=1
 pkgdesc="XFCE4 settings for EndeavourOS"
 arch=('any')
@@ -10,7 +10,7 @@ depends=('endeavouros-branding')
 url="https://github.com/endeavouros-team/${pkgname}"
 makedepends=("git")
 source=("https://github.com/endeavouros-team/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('128a42880df41d79ebd5ba639f4a6609b3a1b20cc7959a553e558e50dc412258')
+sha256sums=('aa17f7796bc1a8897f41608d55671ad43dc7f31d2249b850691534e2d31f27f4')
 
 package() {
     cd "${pkgname}-${pkgver}"
