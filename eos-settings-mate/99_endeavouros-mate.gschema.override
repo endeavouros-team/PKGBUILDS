@@ -27,3 +27,5 @@ titlebar-font='Noto Sans Bold 10'
 popup-location='top_right'
 theme='coco'
 
+[org.gnome.desktop.interface:MATE]
+color-scheme='prefer-dark'

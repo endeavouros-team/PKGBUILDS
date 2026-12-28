@@ -12,3 +12,5 @@ cursor-theme='Qogir-Dark'
 [org.cinnamon.theme]
 name='Arc-Dark'
 
+[org.x.apps.portal:X-Cinnamon]
+color-scheme='prefer-dark'
