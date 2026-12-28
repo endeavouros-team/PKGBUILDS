@@ -3,7 +3,7 @@
 # Calamares installer (fork) configured for EndeavourOS
 
 pkgname=calamares
-pkgver=26.12.1.5
+pkgver=26.12.1.6
 pkgrel=1
 release_name="Triton"
 pkgdesc="Calamares installer for EndeavourOS"
@@ -19,7 +19,7 @@ provides=("calamares")
 options=(!emptydirs)
 source=("https://github.com/endeavouros-team/${pkgname}/archive/refs/tags/${pkgver}.tar.gz")
 
-sha256sums=('427640ecf300df6223a63d60596b84f2f02e273d687ef14541264c9c50f46a2e')
+sha256sums=('0e38d056340f22ca179bc4a92aaf0deb9e08ded065fdf0acf73428a682b3a418')
 
 prepare() {
     # Update branding.desc with the proper values
