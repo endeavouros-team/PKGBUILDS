@@ -9,7 +9,7 @@ arch=('any')
 license=('GPL3')
 depends=('endeavouros-branding')
 source=('99_eos-cinnamon.gschema.override')
-sha256sums=('dbf1bb99643cc3fe2560b25c665be42b8b405003fe29539926b65d39f406159b')
+sha256sums=('481aef242b6ead50575cf1179f7f291c84f830628ac695ce2c73181272a00b20')
 
 package() {
 	install -Dm644 "${srcdir}/99_eos-cinnamon.gschema.override" "${pkgdir}/usr/share/glib-2.0/schemas/99_eos-cinnamon.gschema.override"
