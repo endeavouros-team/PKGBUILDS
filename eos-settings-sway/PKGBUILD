@@ -2,7 +2,7 @@
 
 _pkgname=endeavouros-sway-setup
 pkgname=eos-settings-sway
-pkgver=3.9
+pkgver=4.0
 pkgrel=1
 pkgdesc="pre user creation skel setup for Sway under EndeavourOS"
 arch=("any")
@@ -11,7 +11,7 @@ license=("GPL")
 depends=('endeavouros-branding' 'eos-sway-tools' 'greetd' 'greetd-tuigreet')
 makedepends=("git")
 source=("https://github.com/endeavouros-team/${_pkgname}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('d8e6f36b211773ea826049eaf4542759d068de74e0bbabb37e8d60de1f1e4929')
+sha256sums=('04cbcd0df2fcf37f9315d8d9f30e84b8453f47b2a81aaa173718482034984842')
 
 package() {
     cd "${srcdir}/${_pkgname}-${pkgver}"
