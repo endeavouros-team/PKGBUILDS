@@ -8,7 +8,7 @@ pkgdesc="EndeavourOS ISO hotfixes"
 url="https://github.com/endeavouros-team/ISO-hotfixes/"
 
 pkgver=26.12
-pkgrel=1
+pkgrel=2
 
 arch=('any')
 license=('GPL')
@@ -47,6 +47,7 @@ source=(
     $_url_hotfix/main.py_titan_neo.patch
     $_url_hotfix/packagechooser.conf_titan_nova.patch
     $_url_hotfix/setxkbmap_triton
+    $_url_hotfix/services-systemd.conf_triton.patch
 
     # $_url_hotfix/README.md                                 # Not a hotfix, skip.
 )
@@ -57,7 +58,7 @@ sha512sums=('e5d30e8d071c93dd585e1ae29863376feceb1d7376c89d1db828e23999a2685c6d0
             '63c28c7b941b7eaf99db7f92f2b5dad6b69c53d04b4b90b19f7f82a9184f961c4a367448daa46c44eece7e7bfa11c2b99dedd809e7196ec8d7c19d23d492c27d'
             'c30d85be6450109855c638374c2cead0fe31e5c9476490042f9d80da260a8fb515d88015f08f87e95f0f305a04cb6d73840d287f40e3b549038e722e7ea86fdf'
             '0efec1ab124a22bc95c822852ecc0ba6d6a7231fb0958da92f6dbdb19d036611634d16aba0615f8fe0e0ba634d47bc8c79bb3bc9786c36ef7534f2e1bc04ade1'
-            '99122303e79116a12d57dbeab7266c6c9ee199b45e0f52c7b21b3ace0cc0d4801e9b17c98bd41481c5d34f96b668a51b894e7a3252c3f107371e16ecf82699ae'
+            'f6e5a5696b808daa7f7ca1d3f17823dec7aad9470edbf5d94fb03440246a3327d32298d97b5966ae10403c7f6269da9aa83c955913664dd40d12f5b51c190a96'
             '5dab144e787cc9649cd57addbbc542ece54ada5085dda42c9baf10201fcb406c74056969f93622d3a0d6be5ba70d053a16e299e699b21d0f64402eabf93abd6e'
             'b352da65f1613bf5a4db2339757db713f1d8f6f33da0a3e566ca2b127b91d2a2a0160f607f9c8d026aaf010212c4e9b2a28b0fe7cc6392c0dd5ec0bb5cb841c2'
             '75c30687f979a8e1a03ba94688728464408c06a239120ab8b5ccfdbaa94803e30fbf9b0280243450380ec285ac795b35e22e27918b8a51509389398df1c0da84'
@@ -74,7 +75,8 @@ sha512sums=('e5d30e8d071c93dd585e1ae29863376feceb1d7376c89d1db828e23999a2685c6d0
             '9c48e4b7d752ace0ff6c806b649b9a30cd2a89ca7d5ddad54065fa140dc8069a126bc7997b8ca40bb09645454108687ec0595a048e77a80903b97f770cebab22'
             'd92b16e460ded4cc6c53cb764b672e5212c4980025efbd6ce10dc913048bd80fbfe284ddf8575953df41a0691c1e4c91f3b10a136c976bd44c912d173a7a5166'
             'cade32d73ef229e4c1c81a33039f7727f38b708e32bf62cc7648397a3719465dd18ed36419eb46b7fca39d11177dc30bd3708d86d6d018c5a2f52d960dd5ad7c'
-            '2bc236dde0ba225d047874aed5a3e34f3334a0ca11e4adc1f9724cbd6233b4e6c4895789d4454d893e4ea35c9f70e9029600cb9f63bd998acb29cb5362c26ed8')
+            '2bc236dde0ba225d047874aed5a3e34f3334a0ca11e4adc1f9724cbd6233b4e6c4895789d4454d893e4ea35c9f70e9029600cb9f63bd998acb29cb5362c26ed8'
+            '64a737533d71ba8c1e359e2a3f66600dcb61347517e762fb1da0a40288f641cf4ad6772de2005d2d620abdd03e0169c82e198cdd01054c638e234f2139de89d0')
 
 package() {
     local cleanups=()        # For deleting temporary files after build.
