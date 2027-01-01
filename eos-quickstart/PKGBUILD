@@ -1,5 +1,5 @@
 pkgname=eos-quickstart
-pkgver=1.4.1
+pkgver=1.4.2
 pkgrel=1
 pkgdesc="An application for getting a quick start with installing packages"
 arch=('x86_64' 'aarch64')
@@ -9,7 +9,7 @@ optdepends=('konsole' 'gnome-terminal' 'xfce4-terminal' 'xterm' 'alacritty' 'lxt
 makedepends=('git' 'cmake' 'qt6-tools')
 backup=(etc/eos-quickstart.conf)
 source=(https://github.com/endeavouros-team/eos-quickstart/archive/refs/tags/${pkgver}.tar.gz)
-sha256sums=('c68841ff998bb83b2f7422607a21fbf1cb34541c247eb7499c5fbff5112daf28')
+sha256sums=('e400ac263a73e7330cdc4a068b35d7b2d9fb041513e14adcca542cb272312e32')
 
 build() {
     cd "$srcdir/$pkgname-$pkgver"
